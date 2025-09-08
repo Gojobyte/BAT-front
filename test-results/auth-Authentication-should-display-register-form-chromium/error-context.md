@@ -1,0 +1,118 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - banner [ref=e3]:
+      - navigation [ref=e4]:
+        - generic [ref=e5]:
+          - link "BAT" [ref=e7] [cursor=pointer]:
+            - /url: /
+            - img [ref=e9] [cursor=pointer]
+            - generic [ref=e11] [cursor=pointer]: BAT
+          - generic [ref=e13]:
+            - link "Accueil" [ref=e14] [cursor=pointer]:
+              - /url: /
+            - link "Kits" [ref=e15] [cursor=pointer]:
+              - /url: /kits
+            - link "Comment ça marche" [ref=e16] [cursor=pointer]:
+              - /url: /comment-ca-marche
+            - link "Éligibilité" [ref=e17] [cursor=pointer]:
+              - /url: /eligibilite
+            - link "Impact" [ref=e18] [cursor=pointer]:
+              - /url: /impact
+            - link "Contact" [ref=e19] [cursor=pointer]:
+              - /url: /contact
+          - generic [ref=e20]:
+            - link "Connexion" [ref=e21] [cursor=pointer]:
+              - /url: /auth/login
+              - button "Connexion" [ref=e22] [cursor=pointer]
+            - link "Inscription" [ref=e23] [cursor=pointer]:
+              - /url: /auth/register
+              - button "Inscription" [ref=e24] [cursor=pointer]
+    - main [ref=e25]:
+      - generic [ref=e27]:
+        - generic [ref=e28]:
+          - img [ref=e31]
+          - heading "Créer un compte" [level=1] [ref=e34]
+          - paragraph [ref=e35]: Rejoignez-nous pour accéder à nos services de solidarité
+        - generic [ref=e36]:
+          - generic [ref=e37]:
+            - generic [ref=e38]:
+              - generic [ref=e39]:
+                - generic [ref=e40]: Prénom
+                - textbox "Jean" [ref=e41]
+              - generic [ref=e42]:
+                - generic [ref=e43]: Nom
+                - textbox "Dupont" [ref=e44]
+            - generic [ref=e45]:
+              - generic [ref=e46]: Adresse email
+              - textbox "votre@email.com" [ref=e47]
+            - generic [ref=e48]:
+              - generic [ref=e49]:
+                - generic [ref=e50]: Mot de passe
+                - textbox "••••••••" [ref=e51]
+              - button [ref=e52] [cursor=pointer]:
+                - img [ref=e53] [cursor=pointer]
+            - generic [ref=e56]:
+              - generic [ref=e57]:
+                - generic [ref=e58]: Confirmer le mot de passe
+                - textbox "••••••••" [ref=e59]
+              - button [ref=e60] [cursor=pointer]:
+                - img [ref=e61] [cursor=pointer]
+            - button "Créer mon compte" [ref=e64] [cursor=pointer]
+          - paragraph [ref=e66]:
+            - text: Déjà un compte ?
+            - link "Se connecter" [ref=e67] [cursor=pointer]:
+              - /url: /auth/login
+    - contentinfo [ref=e68]:
+      - generic [ref=e69]:
+        - generic [ref=e70]:
+          - generic [ref=e71]:
+            - generic [ref=e72]:
+              - img [ref=e74]
+              - generic [ref=e76]: Bienvenue à Tous
+            - paragraph [ref=e77]: Une pharmacie sociale qui rend accessible les produits de première nécessité pour tous, sans discrimination ni jugement.
+            - generic [ref=e78]:
+              - generic [ref=e79]:
+                - img [ref=e80]
+                - generic [ref=e83]: contact@bat.td
+              - generic [ref=e84]:
+                - img [ref=e85]
+                - generic [ref=e87]: 01 23 45 67 89
+              - generic [ref=e88]:
+                - img [ref=e89]
+                - generic [ref=e92]: Paris, France
+          - generic [ref=e93]:
+            - heading "Liens utiles" [level=3] [ref=e94]
+            - list [ref=e95]:
+              - listitem [ref=e96]:
+                - link "Nos kits" [ref=e97] [cursor=pointer]:
+                  - /url: /kits
+              - listitem [ref=e98]:
+                - link "Éligibilité" [ref=e99] [cursor=pointer]:
+                  - /url: /eligibilite
+              - listitem [ref=e100]:
+                - link "Pharmacie sociale" [ref=e101] [cursor=pointer]:
+                  - /url: /pharmacie-sociale
+              - listitem [ref=e102]:
+                - link "Partenaires" [ref=e103] [cursor=pointer]:
+                  - /url: /partenaires
+              - listitem [ref=e104]:
+                - link "Notre impact" [ref=e105] [cursor=pointer]:
+                  - /url: /impact
+          - generic [ref=e106]:
+            - heading "Support" [level=3] [ref=e107]
+            - list [ref=e108]:
+              - listitem [ref=e109]:
+                - link "FAQ" [ref=e110] [cursor=pointer]:
+                  - /url: /faq
+              - listitem [ref=e111]:
+                - link "Contact" [ref=e112] [cursor=pointer]:
+                  - /url: /contact
+              - listitem [ref=e113]:
+                - link "Actualités" [ref=e114] [cursor=pointer]:
+                  - /url: /actualites
+        - paragraph [ref=e116]: © 2024 Bienvenue à Tous. Tous droits réservés.
+  - alert [ref=e117]
+```

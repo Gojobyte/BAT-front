@@ -1,0 +1,282 @@
+@import url('https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Variables CSS personnalisées */
+  --header-height: 4rem;
+  --sidebar-width: 16rem;
+  --content-max-width: 80rem;
+  
+  /* Espacements cohérents */
+  --space-page: 2rem;
+  --space-section: 4rem;
+  --space-element: 1.5rem;
+  
+  /* Rayons de bordure */
+  --radius-button: 0.5rem;
+  --radius-card: 1rem;
+  --radius-modal: 1.5rem;
+  
+  /* Durées d'animation */
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 500ms;
+}
+
+@layer base {
+  * {
+    @apply border-neutral-200 dark:border-neutral-800;
+  }
+  
+  html {
+    @apply scroll-smooth;
+  }
+  
+  body {
+    @apply bg-white dark:bg-black text-gray-900 dark:text-white antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1, "kern" 1, "ss01" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: -0.011em;
+  }
+
+  /* Amélioration de la sélection de texte */
+  ::selection {
+    @apply bg-primary-100 dark:bg-primary-900/30 text-primary-900 dark:text-primary-100;
+  }
+
+  /* Focus visible moderne */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary-500 dark:outline-primary-400;
+  }
+
+  /* Scrollbars personnalisées */
+  ::-webkit-scrollbar {
+    @apply w-2;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-neutral-100 dark:bg-neutral-900;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-neutral-300 dark:bg-neutral-700 rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-neutral-400 dark:bg-neutral-600;
+  }
+}
+
+@layer components {
+  /* === SYSTÈME DE CARTES APPLE === */
+  .card {
+    @apply bg-white/80 dark:bg-gray-900/80 rounded-2xl backdrop-blur-xl;
+    @apply border border-gray-200/60 dark:border-gray-800/60;
+    @apply shadow-sm shadow-black/5 dark:shadow-black/20;
+    @apply transition-all duration-300 ease-out;
+  }
+  
+  .card-hover {
+    @apply hover:shadow-lg hover:shadow-black/10 dark:hover:shadow-black/30;
+    @apply hover:-translate-y-1 hover:scale-[1.02];
+    @apply transition-all duration-300 ease-out;
+  }
+  
+  .card-interactive {
+    @apply cursor-pointer;
+    @apply hover:shadow-xl hover:shadow-black/15 dark:hover:shadow-black/40;
+    @apply hover:-translate-y-2 hover:scale-105;
+    @apply active:scale-95 active:translate-y-0;
+    @apply transition-all duration-200 ease-out;
+  }
+  
+  .card-glass {
+    @apply backdrop-blur-2xl bg-white/10 dark:bg-black/10;
+    @apply border border-white/20 dark:border-white/10;
+    @apply shadow-2xl shadow-black/25 dark:shadow-black/50;
+  }
+
+  /* === SYSTÈME DE BOUTONS APPLE === */
+  .btn-base {
+    @apply inline-flex items-center justify-center font-medium transition-all duration-200;
+    @apply rounded-full px-6 py-3 text-sm leading-none tracking-tight;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2;
+    @apply disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none;
+    @apply active:scale-95;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui;
+  }
+  
+  .btn-primary {
+    @apply btn-base bg-blue-600 hover:bg-blue-700 active:bg-blue-800;
+    @apply text-white shadow-lg shadow-blue-500/25 hover:shadow-xl hover:shadow-blue-500/30;
+    @apply focus-visible:ring-blue-500;
+  }
+  
+  .btn-secondary {
+    @apply btn-base bg-gray-100/80 hover:bg-gray-200/80 active:bg-gray-300/80;
+    @apply dark:bg-gray-800/50 dark:hover:bg-gray-700/50 dark:active:bg-gray-600/50;
+    @apply backdrop-blur-xl border border-gray-300/30 dark:border-gray-600/30;
+    @apply text-gray-900 dark:text-gray-100;
+    @apply shadow-sm shadow-black/5 hover:shadow-md hover:shadow-black/10;
+    @apply focus-visible:ring-gray-500;
+  }
+  
+  .btn-ghost {
+    @apply btn-base bg-transparent hover:bg-gray-100/50 active:bg-gray-200/50;
+    @apply dark:hover:bg-gray-800/30 dark:active:bg-gray-700/30;
+    @apply text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100;
+    @apply backdrop-blur-sm;
+    @apply focus-visible:ring-gray-500;
+  }
+  
+  .btn-danger {
+    @apply btn-base bg-red-600 hover:bg-red-700 active:bg-red-800;
+    @apply text-white shadow-lg shadow-red-500/25 hover:shadow-xl hover:shadow-red-500/30;
+    @apply focus-visible:ring-red-500;
+  }
+  
+  .btn-sm {
+    @apply px-3 py-2 text-xs;
+  }
+  
+  .btn-lg {
+    @apply px-6 py-3.5 text-base;
+  }
+  
+  .btn-icon {
+    @apply p-2 aspect-square;
+  }
+
+  /* === SYSTÈME DE FORMULAIRES === */
+  .input-base {
+    @apply w-full rounded-lg border px-3.5 py-2.5 text-sm;
+    @apply transition-all duration-200 ease-out;
+    @apply bg-neutral-0 dark:bg-neutral-900;
+    @apply border-neutral-300 dark:border-neutral-700;
+    @apply text-neutral-900 dark:text-neutral-100;
+    @apply placeholder:text-neutral-500 dark:placeholder:text-neutral-400;
+    @apply focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500;
+    @apply disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .input-error {
+    @apply border-danger-300 dark:border-danger-700;
+    @apply focus:ring-danger-500 focus:border-danger-500;
+  }
+  
+  .input-success {
+    @apply border-success-300 dark:border-success-700;
+    @apply focus:ring-success-500 focus:border-success-500;
+  }
+  
+  .label {
+    @apply block text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-2;
+  }
+  
+  .helper-text {
+    @apply mt-2 text-xs text-neutral-500 dark:text-neutral-400;
+  }
+  
+  .error-text {
+    @apply mt-2 text-xs text-danger-600 dark:text-danger-400;
+  }
+
+  /* === SYSTÈME DE NAVIGATION === */
+  .nav-link {
+    @apply px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200;
+    @apply text-neutral-700 dark:text-neutral-300;
+    @apply hover:text-neutral-900 dark:hover:text-neutral-100;
+    @apply hover:bg-neutral-100 dark:hover:bg-neutral-800;
+  }
+  
+  .nav-link-active {
+    @apply bg-primary-100 dark:bg-primary-900/50 text-primary-700 dark:text-primary-300;
+    @apply hover:bg-primary-200 dark:hover:bg-primary-900/70;
+  }
+
+  /* === ÉTATS D'INTERACTION === */
+  .interactive {
+    @apply transition-all duration-200 ease-out cursor-pointer;
+    @apply hover:scale-[1.02] active:scale-[0.98];
+  }
+  
+  .press-effect {
+    @apply active:scale-95 transition-transform duration-100;
+  }
+  
+  .glow-primary {
+    @apply shadow-glow hover:shadow-primary-500/20;
+  }
+
+  /* === LAYOUT UTILITAIRES === */
+  .container-page {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  .section-spacing {
+    @apply py-12 lg:py-16;
+  }
+  
+  .content-spacing {
+    @apply space-y-6;
+  }
+  
+  .grid-auto-fit {
+    @apply grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))];
+  }
+  
+  .flex-center {
+    @apply flex items-center justify-center;
+  }
+  
+  .flex-between {
+    @apply flex items-center justify-between;
+  }
+
+  /* === ANIMATIONS PERSONNALISÉES === */
+  .animate-fade-in {
+    animation: fade-in var(--duration-normal) ease-out forwards;
+  }
+  
+  .animate-slide-up {
+    animation: slide-up var(--duration-normal) ease-out forwards;
+  }
+  
+  .animate-scale-in {
+    animation: scale-in var(--duration-fast) ease-out forwards;
+  }
+
+  /* === DARK MODE UTILITIES === */
+  .bg-surface {
+    @apply bg-neutral-50 dark:bg-neutral-900;
+  }
+  
+  .bg-elevated {
+    @apply bg-neutral-0 dark:bg-neutral-800;
+  }
+  
+  .text-primary {
+    @apply text-neutral-900 dark:text-neutral-50;
+  }
+  
+  .text-secondary {
+    @apply text-neutral-700 dark:text-neutral-300;
+  }
+  
+  .text-tertiary {
+    @apply text-neutral-500 dark:text-neutral-400;
+  }
+  
+  .border-default {
+    @apply border-neutral-200 dark:border-neutral-800;
+  }
+  
+  .divide-default {
+    @apply divide-neutral-200 dark:divide-neutral-800;
+  }
+}
