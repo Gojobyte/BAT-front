@@ -8,8 +8,29 @@ interface ApiError {
 class ApiService {
   private static instance: ApiService;
   private accessToken: string | null = null;
+  private refreshTimeout: NodeJS.Timeout | null = null;
 
-  private constructor() {}
+  private constructor() {
+    // Restaurer le token depuis le localStorage au démarrage
+    if (typeof window !== 'undefined') {
+      const storedToken = localStorage.getItem('access_token');
+      const storedExpiry = localStorage.getItem('token_expiry');
+      
+      if (storedToken && storedExpiry) {
+        const expiryTime = new Date(storedExpiry).getTime();
+        const now = new Date().getTime();
+        
+        // Si le token n'a pas expiré, le restaurer
+        if (expiryTime > now) {
+          this.accessToken = storedToken;
+          this.scheduleTokenRefresh(expiryTime - now);
+        } else {
+          // Token expiré, le supprimer
+          this.clearStoredToken();
+        }
+      }
+    }
+  }
 
   static getInstance(): ApiService {
     if (!ApiService.instance) {
@@ -20,6 +41,55 @@ class ApiService {
 
   setAccessToken(token: string | null) {
     this.accessToken = token;
+    
+    if (typeof window !== 'undefined') {
+      if (token) {
+        // Sauvegarder le token et calculer son expiration (2h par défaut)
+        const expiryTime = new Date(Date.now() + 2 * 60 * 60 * 1000); // 2 heures
+        localStorage.setItem('access_token', token);
+        localStorage.setItem('token_expiry', expiryTime.toISOString());
+        
+        // Programmer le refresh automatique à 90% de la durée (1h48min)
+        this.scheduleTokenRefresh(1.8 * 60 * 60 * 1000); // 1h48min
+      } else {
+        this.clearStoredToken();
+      }
+    }
+  }
+
+  private clearStoredToken() {
+    if (typeof window !== 'undefined') {
+      localStorage.removeItem('access_token');
+      localStorage.removeItem('token_expiry');
+    }
+    if (this.refreshTimeout) {
+      clearTimeout(this.refreshTimeout);
+      this.refreshTimeout = null;
+    }
+  }
+
+  private scheduleTokenRefresh(delayMs: number) {
+    if (this.refreshTimeout) {
+      clearTimeout(this.refreshTimeout);
+    }
+    
+    this.refreshTimeout = setTimeout(async () => {
+      try {
+        console.log('Refreshing token automatically...');
+        const refreshResponse = await fetch(`${API_BASE_URL}/auth/refresh`, {
+          method: 'POST',
+          credentials: 'include',
+        });
+
+        if (refreshResponse.ok) {
+          const { access_token } = await refreshResponse.json();
+          this.setAccessToken(access_token);
+          console.log('Token refreshed successfully');
+        }
+      } catch (error) {
+        console.error('Failed to refresh token automatically:', error);
+      }
+    }, delayMs);
   }
 
   getAccessToken(): string | null {

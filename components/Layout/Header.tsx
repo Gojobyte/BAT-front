@@ -107,14 +107,14 @@ export function Header() {
           </div>
 
           {/* Actions Apple-style */}
-          <div className="hidden md:flex items-center space-x-1">
+          <div className="hidden md:flex items-center space-x-3">
             {isLoading ? (
               <div className="w-10 h-10 rounded-full bg-gray-100/50 dark:bg-gray-800/50 backdrop-blur-sm animate-pulse"></div>
             ) : user ? (
-              <div className="flex items-center space-x-1">
+              <>
                 {/* Notifications avec badge élégant */}
                 <div className="relative">
-                  <button className="w-10 h-10 rounded-full bg-gray-100/80 dark:bg-gray-800/50 backdrop-blur-sm border border-gray-200/50 dark:border-gray-700/50 hover:bg-gray-200/80 dark:hover:bg-gray-700/50 flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95">
+                  <button className="w-10 h-10 rounded-full bg-white/90 dark:bg-gray-800/90 backdrop-blur-xl border border-gray-200/50 dark:border-gray-700/50 hover:bg-white dark:hover:bg-gray-700 flex items-center justify-center transition-all duration-300 hover:scale-105 active:scale-95 shadow-lg hover:shadow-xl">
                     <Bell className="w-5 h-5 text-gray-700 dark:text-gray-300" />
                   </button>
                   <div className="absolute -top-1 -right-1 w-5 h-5 bg-red-500 rounded-full flex items-center justify-center shadow-lg">
@@ -122,27 +122,9 @@ export function Header() {
                   </div>
                 </div>
 
-                {/* Profil utilisateur élégant */}
-                <button
-                  onClick={() => router.push('/profile')}
-                  className="flex items-center space-x-3 pl-3 pr-4 py-2 rounded-full bg-gray-100/80 dark:bg-gray-800/50 backdrop-blur-sm border border-gray-200/50 dark:border-gray-700/50 hover:bg-gray-200/80 dark:hover:bg-gray-700/50 transition-all duration-200 hover:scale-105 active:scale-95"
-                >
-                  <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center shadow-md">
-                    <UserCircle className="w-5 h-5 text-white" />
-                  </div>
-                  <span className="text-sm font-medium text-gray-900 dark:text-gray-100">
-                    {user.first_name}
-                  </span>
-                </button>
-
-                {/* Menu contextuel */}
-                <button
-                  onClick={handleLogout}
-                  className="w-10 h-10 rounded-full bg-gray-100/80 dark:bg-gray-800/50 backdrop-blur-sm border border-gray-200/50 dark:border-gray-700/50 hover:bg-red-50 dark:hover:bg-red-900/20 flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 group"
-                >
-                  <LogOut className="w-4 h-4 text-gray-700 dark:text-gray-300 group-hover:text-red-600 dark:group-hover:text-red-400" />
-                </button>
-              </div>
+                {/* Menu déroulant utilisateur - style Amazon/Facebook */}
+                <UserDropdown />
+              </>
             ) : (
               <div className="flex items-center space-x-3">
                 <Link href="/auth/login">
