@@ -110,3 +110,9 @@ temp/
 *.sw?node_modules/
 .next/
 dist/
+node_modules/
+.pnpm-store/
+.next/
+dist/
+out/
+.turbo/
